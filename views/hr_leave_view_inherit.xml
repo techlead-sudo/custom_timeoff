@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--Time filter based on maximum days in the timeoff type -->
+    <record id="hr_leave_form_inherit_domain" model="ir.ui.view">
+        <field name="name">hr.leave.form.inherit.domain</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='holiday_status_id']" position="attributes">
+                <attribute name="domain">
+                    [('maximum_timeoff_day', '>=', number_of_days_display),('virtual_remaining_leaves', '>', 0)]
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+    <!--confirm button visibility -->
+    <record id="custom_hr_leave_view_form_inherit" model="ir.ui.view">
+        <field name="name">custom.hr.leave.form.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Locate the Confirm button by its name and change the visibility condition -->
+            <xpath expr="//button[@name='action_confirm']" position="attributes">
+                <attribute name="invisible">state in ['confirm','validate1', 'validate','partial_approved']</attribute>
+            </xpath>
+        </field>
+    </record>
+    <!-- can approve and can refuse in tree view -->
+    <record id="view_holiday_allocation_tree_inherit" model="ir.ui.view">
+        <field name="name">time.off.requests.tree.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <field name="can_approve" invisible="1" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="invisible">not can_approve</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="invisible">not can_approve</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="after">
+                <field name="approved_by_ids" widget="many2many_avatar_user"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_holiday_allocation_form_inherit" model="ir.ui.view">
+        <field name="name">time.off.requests.form.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add the invisible logic to approve and reject buttons -->
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="invisible">not can_approve</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="invisible">not can_approve</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_hr_holidays_filter_inherit" model="ir.ui.view">
+        <field name="name">hr.holidays.filter.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.view_hr_holidays_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='waiting_for_me_manager']" position="attributes">
+                <attribute name="domain">[
+                    ('state', 'in', ['confirm', 'validate1', 'partial_approved']),
+                    '|',
+                    ('employee_id.user_id', '!=', uid),
+                    '|',
+                    '&amp;',
+                    ('state', '=', 'confirm'),
+                    ('holiday_status_id.leave_validation_type', '=', 'hr'),
+                    ('state', '=', 'validate1')
+                    ]
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

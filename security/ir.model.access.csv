@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_leave_user,hr.leave.user,hr_holidays.model_hr_leave,base.group_user,1,0,0,0
+access_hr_leave_officer,hr.leave.officer,hr_holidays.model_hr_leave,hr_holidays.group_hr_holidays_user,1,1,1,0
+access_hr_leave_manager,hr.leave.manager,hr_holidays.model_hr_leave,hr_holidays.group_hr_holidays_manager,1,1,1,1
+access_hr_leave_allocation_user,hr.leave.allocation.user,hr_holidays.model_hr_leave_allocation,base.group_user,1,0,0,0
+access_hr_leave_allocation_officer,hr.leave.allocation.officer,hr_holidays.model_hr_leave_allocation,hr_holidays.group_hr_holidays_user,1,1,1,0
+access_hr_leave_allocation_manager,hr.leave.allocation.manager,hr_holidays.model_hr_leave_allocation,hr_holidays.group_hr_holidays_manager,1,1,1,1
+access_hr_leave_type_user,hr.leave.type.user,hr_holidays.model_hr_leave_type,base.group_user,1,0,0,0
+access_hr_leave_type_officer,hr.leave.type.officer,hr_holidays.model_hr_leave_type,hr_holidays.group_hr_holidays_user,1,1,1,0
+access_hr_leave_type_manager,hr.leave.type.manager,hr_holidays.model_hr_leave_type,hr_holidays.group_hr_holidays_manager,1,1,1,1
+access_hr_department_user,hr.department.user,hr.model_hr_department,base.group_user,1,0,0,0
+access_hr_department_officer,hr.department.officer,hr.model_hr_department,hr_holidays.group_hr_holidays_user,1,1,0,0
+access_hr_department_manager,hr.department.manager,hr.model_hr_department,hr_holidays.group_hr_holidays_manager,1,1,1,1
