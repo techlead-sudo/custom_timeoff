@@ -97,7 +97,6 @@ class HrLeave(models.Model):
             # Automatic validation should be done in sudo, because user might not have the rights to do it by himself
             holidays.sudo().action_validate()
         self.activity_update()
-        print("bbb")
         # Email notification on submission (no templates)
         self._notify_submission()
         return True
@@ -106,7 +105,6 @@ class HrLeave(models.Model):
 
         employee = self.env['hr.employee'].search([('user_id', '=', self.env.user.id)], limit=1)
         leave_manager_id = employee.leave_manager_id.id if employee.leave_manager_id else None
-        print(leave_manager_id)
         holidays = self.filtered(lambda leave: leave.validation_type == 'no_validation')
         if not holidays:
             if leave_manager_id:
@@ -123,7 +121,6 @@ class HrLeave(models.Model):
         if lt.leave_validation_type == 'both' or timeoff_bypass == True:
             if not self.first_approver_id:
                 if self.env.user in lt.responsible_ids:
-                    print("uu")
                     self.write(
                         {'state': 'validate', 'first_approver_id': current_employee.id,'second_approver_id': current_employee.id})
                     self.approved_by_ids = [(4, current_user.id)]
@@ -159,7 +156,6 @@ class HrLeave(models.Model):
                     return self.leave_approved_message()
 
             if self.first_approver_id and not self.second_approver_id:
-                print("second")
                 self.write(
                     {'state': 'validate', 'second_approver_id': current_employee.id})
                 self.approved_by_ids = [(4, current_user.id)]
